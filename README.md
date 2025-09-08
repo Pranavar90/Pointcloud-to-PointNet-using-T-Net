@@ -5,7 +5,7 @@ It is based on the notebook **`point-cloud-to-point-net.ipynb`** included here.
 
 ---
 
-## ✨ Features
+### Features
 
 - ✅ Automatic download & extraction of ModelNet10.  
 - ✅ Sampling of point clouds from `.off` CAD meshes using **trimesh**.  
@@ -16,14 +16,14 @@ It is based on the notebook **`point-cloud-to-point-net.ipynb`** included here.
 
 ---
 
-## 📂 Repository structure
+### Repository structure
 ````text
 ├──point-cloud-to-point-net.ipynb #Main Notebook
 ├──README.md  #Project documentation
 └──requirement.txt
 ````
 ---
-## ⚡ Requirements
+### Requirements
 Create and activate a virtual environment, then install dependencies:
 
 ```bash
@@ -35,7 +35,7 @@ pip install -r requirements.txt
 ```
 ---
 
-## Dependencies:
+### Dependencies:
 - tensorflow >= 2.10
 - trimesh
 - numpy
@@ -88,3 +88,8 @@ Each mesh is sampled to a fixed number of point (2048 by default).
 - Notebook visualizes predictions: 3D scatter plots of sampled points colored by predicted label vs. ground truth.
 
 ---
+### Notes & Tips
+- Switch to **ModelNet40** by changing the dataset URL in the notebook.
+- Reduce ```NUM_POINTS``` (e.g., 1024) or ```BATCH_SIZE``` if running out of RAM/GPU memory.
+- Training is stochastic (due to augmentation). Set ```np.random.seed``` and ```tf.random.set_seed``` for reproducibility.
+- For larger runs, convert this into a ```train.py``` script with a ```tf.data pipeline```.
